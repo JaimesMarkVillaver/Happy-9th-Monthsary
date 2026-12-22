@@ -1159,14 +1159,21 @@
       }
     }
 
-    function updateTimer() {
-      if (previewMode) return;
-      const current = new Date();
-      const diff = targetMidnight - current;
+    let confettiFired = false;
 
-      if (diff <= 0) {
-        unlockSite();
-        return;
+    const lockScreen = document.getElementById('lock-screen');
+    const mainContent = document.getElementById('main-content');
+
+    function unlockSite() {
+      lockScreen.style.display = 'none';
+      mainContent.style.display = 'block';
+      if (!confettiFired) {
+        confettiFired = true;
+        launchConfetti();
+      }
+    }
+
+    unlockSite();
       }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
