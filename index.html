@@ -695,7 +695,6 @@
   <canvas id="confetti-canvas"></canvas>
   <div class="floating-bg" id="floating-bg"></div>
 
-  <button class="preview-btn" id="preview-toggle">Preview Midnight Surprise</button>
 
   <!-- LOCKED COUNTDOWN SCREEN -->
   <section id="lock-screen">
@@ -865,7 +864,6 @@
 
     const lockScreen = document.getElementById('lock-screen');
     const mainContent = document.getElementById('main-content');
-    const previewBtn = document.getElementById('preview-toggle');
 
     function unlockSite() {
       lockScreen.style.display = 'none';
@@ -900,17 +898,6 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    previewBtn.addEventListener('click', () => {
-      previewMode = !previewMode;
-      if (previewMode) {
-        previewBtn.textContent = 'Back to Countdown';
-        unlockSite();
-      } else {
-        previewBtn.textContent = 'Preview Midnight Surprise';
-        mainContent.style.display = 'none';
-        lockScreen.style.display = 'flex';
-      }
-    });
 
     // Simple Confetti Burst
     function launchConfetti() {
