@@ -16,7 +16,6 @@
       --pink-400: #ff6ea3;
       --pink-500: #ff4287;
       --pink-600: #d91e63;
-      --rose-gold: #e8a598;
       --ink: #5a1f36;
       --ink-soft: #85435e;
       --card-bg: #fffafc;
@@ -69,29 +68,6 @@
       15% { opacity: 0.85; }
       85% { opacity: 0.7; }
       100% { transform: translateY(-115vh) rotate(25deg) scale(1.15); opacity: 0; }
-    }
-
-    /* Discreet Preview Toggle */
-    .preview-btn {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 100;
-      background: #ffffff;
-      color: var(--pink-600);
-      border: 2px solid var(--pink-300);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(217, 30, 99, 0.15);
-      transition: transform 0.2s, background 0.2s;
-    }
-    .preview-btn:hover {
-      background: var(--pink-100);
-      transform: translateY(-1px);
     }
 
     /* LOCK SCREEN (Countdown) */
@@ -510,6 +486,7 @@
       font-size: 1.25rem;
       color: var(--ink);
       margin-top: 6px;
+      text-align: center;
     }
 
     /* 9 Reasons List */
@@ -695,13 +672,12 @@
   <canvas id="confetti-canvas"></canvas>
   <div class="floating-bg" id="floating-bg"></div>
 
-
   <!-- LOCKED COUNTDOWN SCREEN -->
   <section id="lock-screen">
     <div class="lock-card">
       <div class="lock-badge">9th Monthsary Countdown</div>
       <h1 class="script-title">Almost Time, My Love</h1>
-      <p class="lock-subtitle">This little corner of the internet unlocks at 12:00 AM tonight.</p>
+      <p class="lock-subtitle">This little corner of the internet unlocks at 12:00 AM.</p>
 
       <div class="timer-grid">
         <div class="timer-box">
@@ -723,7 +699,7 @@
       </div>
 
       <p class="lock-note">
-        Happy 9 months in advance to my fiancée and the future mama of our sweet baby girl, <strong>Everleigh</strong>. Come back at midnight! 💕
+        Happy 9 months to my fiancée and the future mama of our sweet baby girl, <strong>Everleigh</strong>. 💕
       </p>
     </div>
   </section>
@@ -768,6 +744,23 @@
       <!-- 3 -->
       <div class="tile-card" onclick="openModal('proposal')">
         <span class="tile-num">3</span>
+        <div class="tile-icon">💍</div>
+        <div class="tile-title">December 12th</div>
+        <div class="tile-desc">How proud I am to have proposed to you.</div>
+        <span class="tile-tag">Read Note</span>
+      </div>
+
+      <!-- 4 -->
+      <div class="tile-card" onclick="openModal('reasons')">
+        <span class="tile-num">4</span>
+        <div class="tile-icon">💖</div>
+        <div class="tile-title">9 Little Things I Love</div>
+        <div class="tile-desc">Nine tiny things about you that make my heart full.</div>
+        <span class="tile-tag">Read All 9</span>
+      </div>
+
+      <!-- 5 -->
+      <div class="ile-num">3</span>
         <div class="tile-icon">💍</div>
         <div class="tile-title">December 12th</div>
         <div class="tile-desc">How proud I am to have proposed to you.</div>
