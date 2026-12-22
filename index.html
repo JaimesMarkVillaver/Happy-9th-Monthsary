@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 9th Monthsary, My Love 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-50: #fff0f5;
+      --pink-100: #ffe0ec;
+      --pink-200: #ffc2d8;
+      --pink-300: #ff99bf;
+      --pink-400: #ff6ea3;
+      --pink-500: #ff4287;
+      --pink-600: #d91e63;
+      --rose-gold: #e8a598;
+      --ink: #5a1f36;
+      --ink-soft: #85435e;
+      --card-bg: #fffafc;
+      --shadow-soft: 0 14px 35px rgba(217, 30, 99, 0.16);
+      --shadow-strong: 0 20px 45px rgba(168, 22, 77, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ffdee9, #ffc4da, #ffb3d1, #ffd6e7);
+      background-size: 400% 400%;
+      animation: gradientShift 14s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Background Hearts */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.65);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-115vh) rotate(25deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Discreet Preview Toggle */
+    .preview-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 100;
+      background: #ffffff;
+      color: var(--pink-600);
+      border: 2px solid var(--pink-300);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 30, 99, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .preview-btn:hover {
+      background: var(--pink-100);
+      transform: translateY(-1px);
+    }
+
+    /* LOCK SCREEN (Countdown) */
+    #lock-screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .lock-card {
+      background: #fffafc;
+      border: 3px solid var(--pink-200);
+      border-radius: 28px;
+      padding: 40px 30px;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      background: var(--pink-100);
+      color: var(--pink-600);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      color: var(--pink-600);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .lock-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, #ffeff5, #ffd6e6);
+      border: 2px solid var(--pink-300);
+      border-radius: 18px;
+      padding: 16px 8px;
+      box-shadow: 0 8px 20px rgba(255, 66, 135, 0.12);
+    }
+
+    .timer-num {
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 800;
+      color: var(--pink-600);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ink-soft);
+    }
+
+    .lock-note {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* UNLOCKED SURPRISE SCREEN */
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 46px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--pink-600);
+      border: 2px solid var(--pink-300);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(217, 30, 99, 0.12);
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 7.5vw, 4.8rem);
+      color: var(--pink-600);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 10px auto 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Baby Everleigh Tribute Banner */
+    .everleigh-banner {
+      background: linear-gradient(135deg, #fff6f9, #ffe4ee);
+      border: 2.5px solid var(--pink-400);
+      border-radius: 24px;
+      padding: 20px 26px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 0 28px rgba(255, 110, 163, 0.35), var(--shadow-soft);
+      flex-wrap: wrap;
+    }
+
+    .everleigh-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--pink-600);
+      margin-bottom: 4px;
+    }
+
+    .everleigh-text p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 30, 99, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-pink:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(217, 30, 99, 0.34);
+    }
+
+    /* 3x3 Interactive Grid */
+    .grid-9 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-9 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .grid-9 { grid-template-columns: 1fr; }
+      .timer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tile-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--pink-200);
+      border-radius: 22px;
+      padding: 24px 20px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 210px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pink-500);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .tile-num {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--pink-500);
+      background: var(--pink-100);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-icon {
+      font-size: 2.6rem;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tile-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--pink-600);
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .tile-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .tile-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--pink-600);
+      background: var(--pink-100);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 18, 41, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fffafc;
+      border: 3px solid var(--pink-300);
+      border-radius: 26px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px 26px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(60, 12, 32, 0.4);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-100);
+      color: var(--pink-600);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--pink-200); }
+
+    .modal-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--pink-600);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-body p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    /* Wax-Sealed Letter */
+    .envelope-wrap {
+      text-align: center;
+      padding: 18px 0;
+    }
+    .wax-seal-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 4px solid #ffb3c9;
+      background: radial-gradient(circle at 30% 30%, #ff5c8a, #b80d48);
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 13, 72, 0.4);
+      transition: transform 0.2s;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wax-seal-btn:hover { transform: scale(1.08); }
+    .letter-paper {
+      display: none;
+      background: #fffdf9;
+      border: 2px dashed var(--pink-300);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.65;
+    }
+
+    /* Photo Album & Polaroids */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 500px) {
+      .album-grid { grid-template-columns: 1fr; }
+    }
+    .photo-slot {
+      background: #ffeef4;
+      border: 2px dashed var(--pink-300);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #ffd6e6, #ffeef4);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .polaroid {
+      background: #ffffff;
+      border: 1px solid #f0dbe3;
+      padding: 10px 10px 18px;
+      box-shadow: 0 8px 18px rgba(90, 31, 54, 0.12);
+      transform: rotate(-1.5deg);
+    }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    /* 9 Reasons List */
+    .reasons-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .reasons-list li {
+      background: var(--pink-50);
+      border-left: 5px solid var(--pink-500);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .reasons-list span {
+      color: var(--pink-600);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--pink-50);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-q p {
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-200);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .quiz-opt:hover { background: var(--pink-100); }
+    .quiz-opt.correct { background: #d4f7dc; border-color: #2f9e44; color: #1b5e20; }
+    .quiz-opt.wrong { background: #ffe3e3; border-color: #e03131; color: #8c1d18; }
+    .quiz-result {
+      text-align: center;
+      font-weight: 800;
+      color: var(--pink-600);
+      margin-top: 10px;
+      font-size: 1.05rem;
+    }
+
+    /* Kiss Button */
+    .kiss-stage {
+      text-align: center;
+      padding: 10px 0;
+    }
+    .kiss-count-display {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--pink-600);
+      line-height: 1;
+    }
+    .kiss-sub {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .kiss-btn {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 6px solid #ffc2d8;
+      background: linear-gradient(145deg, #ff5e99, #d91e63);
+      color: #ffffff;
+      font-size: 3.4rem;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(217, 30, 99, 0.35);
+      transition: transform 0.1s ease;
+      position: relative;
+      user-select: none;
+    }
+    .kiss-btn:active { transform: scale(0.91); }
+    .milestone-box {
+      margin-top: 20px;
+      background: var(--pink-50);
+      border: 2px solid var(--pink-300);
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .milestone-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--pink-600);
+      margin-bottom: 4px;
+    }
+    .milestone-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* Soundtrack */
+    .song-card {
+      background: linear-gradient(135deg, #fff0f5, #ffe0ec);
+      border: 2px solid var(--pink-300);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .song-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+    .song-artist {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Bucket List */
+    .bucket-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .bucket-list li {
+      background: var(--pink-50);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    /* Surprise Floating Kiss Heart */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.6rem;
+      z-index: 999;
+      animation: popUpHeart 1s ease-out forwards;
+    }
+    @keyframes popUpHeart {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-90px) scale(1.4); opacity: 0; }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <button class="preview-btn" id="preview-toggle">Preview Midnight Surprise</button>
+
+  <!-- LOCKED COUNTDOWN SCREEN -->
+  <section id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">9th Monthsary Countdown</div>
+      <h1 class="script-title">Almost Time, My Love</h1>
+      <p class="lock-subtitle">This little corner of the internet unlocks at 12:00 AM tonight.</p>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <div class="timer-num" id="t-days">00</div>
+          <div class="timer-label">Days</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-hours">00</div>
+          <div class="timer-label">Hours</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-mins">00</div>
+          <div class="timer-label">Minutes</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="t-secs">00</div>
+          <div class="timer-label">Seconds</div>
+        </div>
+      </div>
+
+      <p class="lock-note">
+        Happy 9 months in advance to my fiancée and the future mama of our sweet baby girl, <strong>Everleigh</strong>. Come back at midnight! 💕
+      </p>
+    </div>
+  </section>
+
+  <!-- UNLOCKED SURPRISE CONTENT -->
+  <main id="main-content">
+    <header class="hero">
+      <div class="hero-eyebrow">Happy 9th Monthsary • Fiancée • Soon-to-be Mom</div>
+      <h1>Happy 9th Monthsary, Love</h1>
+      <p>9 months of us, one unforgettable proposal, and our precious little Everleigh on the way. Tap any of the 9 cards below to open your surprise.</p>
+    </header>
+
+    <!-- Baby Everleigh Glowing Tribute Banner -->
+    <div class="everleigh-banner">
+      <div class="everleigh-text">
+        <h3>🌸 For Our Upcoming Daughter, Everleigh</h3>
+        <p>Almost 3 months along, and she's already the biggest blessing of our lives.</p>
+      </div>
+      <button class="btn-pink" onclick="openModal('everleigh')">Read Everleigh's Note</button>
+    </div>
+
+    <!-- 3x3 INTERACTIVE GRID -->
+    <section class="grid-9">
+      <!-- 1 -->
+      <div class="tile-card" onclick="openModal('letter')">
+        <span class="tile-num">1</span>
+        <div class="tile-icon">💌</div>
+        <div class="tile-title">The Wax-Sealed Letter</div>
+        <div class="tile-desc">Break the seal to read my 9th monthsary letter to you.</div>
+        <span class="tile-tag">Open Letter</span>
+      </div>
+
+      <!-- 2 -->
+      <div class="tile-card" onclick="openModal('album')">
+        <span class="tile-num">2</span>
+        <div class="tile-icon">📸</div>
+        <div class="tile-title">Recent Photo Album</div>
+        <div class="tile-desc">A little gallery of what we've been up to recently.</div>
+        <span class="tile-tag">View Photos</span>
+      </div>
+
+      <!-- 3 -->
+      <div class="tile-card" onclick="openModal('proposal')">
+        <span class="tile-num">3</span>
+        <div class="tile-icon">💍</div>
+        <div class="tile-title">December 12th</div>
+        <div class="tile-desc">How proud I am to have proposed to you.</div>
+        <span class="tile-tag">Read Note</span>
+      </div>
+
+      <!-- 4 -->
+      <div class="tile-card" onclick="openModal('reasons')">
+        <span class="tile-num">4</span>
+        <div class="tile-icon">💖</div>
+        <div class="tile-title">9 Little Things I Love</div>
+        <div class="tile-desc">Nine tiny things about you that make my heart full.</div>
+        <span class="tile-tag">Read All 9</span>
+      </div>
+
+      <!-- 5 -->
+      <div class="tile-card" onclick="openModal('quiz')">
+        <span class="tile-num">5</span>
+        <div class="tile-icon">📝</div>
+        <div class="tile-title">A Mini "Us" Quiz</div>
+        <div class="tile-desc">Let's see how well you remember our favorite moments.</div>
+        <span class="tile-tag">Play Quiz</span>
+      </div>
+
+      <!-- 6 -->
+      <div class="tile-card" onclick="openModal('kiss')">
+        <span class="tile-num">6</span>
+        <div class="tile-icon">💋</div>
+        <div class="tile-title">The Kiss Button</div>
+        <div class="tile-desc">Tap to stack up kisses I owe you + unlock 10 milestones!</div>
+        <span class="tile-tag">Tap to Kiss</span>
+      </div>
+
+      <!-- 7 -->
+      <div class="tile-card" onclick="openModal('soundtrack')">
+        <span class="tile-num">7</span>
+        <div class="tile-icon">🎵</div>
+        <div class="tile-title">Our Soundtrack</div>
+        <div class="tile-desc">"You" by Chase Atlantic &amp; "Lover" by Taylor Swift.</div>
+        <span class="tile-tag">Listen</span>
+      </div>
+
+      <!-- 8 -->
+      <div class="tile-card" onclick="openModal('polaroids')">
+        <span class="tile-num">8</span>
+        <div class="tile-icon">🖼️</div>
+        <div class="tile-title">Core Memory Polaroids</div>
+        <div class="tile-desc">Snapshots of the moments I'll treasure forever.</div>
+        <span class="tile-tag">Open Stack</span>
+      </div>
+
+      <!-- 9 -->
+      <div class="tile-card" onclick="openModal('bucket')">
+        <span class="tile-num">9</span>
+        <div class="tile-icon">✨</div>
+        <div class="tile-title">Can't Wait to Do With You</div>
+        <div class="tile-desc">Our future dates, adventures, and life with Everleigh.</div>
+        <span class="tile-tag">See List</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Floating background hearts
+    (function spawnBgHearts() {
+      const container = document.getElementById('floating-bg');
+      const symbols = ['♥', '💕', '✿', '♡'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'bg-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (14 + Math.random() * 20) + 'px';
+        el.style.animationDuration = (9 + Math.random() * 12) + 's';
+        el.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(el);
+      }
+    })();
+
+    // Countdown to 12:00 AM tonight (local time)
+    const now = new Date();
+    const targetMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    let previewMode = false;
+    let confettiFired = false;
+
+    const lockScreen = document.getElementById('lock-screen');
+    const mainContent = document.getElementById('main-content');
+    const previewBtn = document.getElementById('preview-toggle');
+
+    function unlockSite() {
+      lockScreen.style.display = 'none';
+      mainContent.style.display = 'block';
+      if (!confettiFired) {
+        confettiFired = true;
+        launchConfetti();
+      }
+    }
+
+    function updateTimer() {
+      if (previewMode) return;
+      const current = new Date();
+      const diff = targetMidnight - current;
+
+      if (diff <= 0) {
+        unlockSite();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('t-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('t-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('t-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    previewBtn.addEventListener('click', () => {
+      previewMode = !previewMode;
+      if (previewMode) {
+        previewBtn.textContent = 'Back to Countdown';
+        unlockSite();
+      } else {
+        previewBtn.textContent = 'Preview Midnight Surprise';
+        mainContent.style.display = 'none';
+        lockScreen.style.display = 'flex';
+      }
+    });
+
+    // Simple Confetti Burst
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ff4287', '#ff85b3', '#ffd1e3', '#ffb703', '#ffffff'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.x += p.vx;
+          p.y += p.vy;
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // KISS BUTTON STATE & 10 MILESTONES
+    let kissCount = parseInt(localStorage.getItem('monthsary_kisses') || '0', 10);
+    const kissMilestones = [
+      { count: 1, msg: "Your very first kiss is locked in—can't wait to give it to you! 💋" },
+      { count: 5, msg: "Five kisses already!? You're getting greedy and I love itt." },
+      { count: 10, msg: "10 kisses! sure najud na nga makuha nimoooo!" },
+      { count: 20, msg: "20 kisses owed. Better clear your schedule when we see each otherrrr hehe." },
+      { count: 30, msg: "30 kisses—one soft kiss for every reason you make me smileee." },
+      { count: 50, msg: "HALF A HUNDRED! At 50 kisses I'm officially not letting you go!! bantay ka lang!" },
+      { count: 75, msg: "75 kisses! Save some energy for our baby girl Bibileigh too!" },
+      { count: 100, msg: "100 KISSES! You really want lots, my fiancée." },
+      { count: 150, msg: "150 kisses... I owe you a whole afternoon of huggies and kisses." },
+      { count: 200, msg: "200 KISSES! Forever isn't even long enough to kiss you enoughhh. I love youuu both!" }
+    ];
+
+    function getMilestoneStatus(count) {
+      let current = { count: 0, msg: "Tap the kiss button to start stacking kisses I owe you when we meet!" };
+      for (const m of kissMilestones) {
+        if (count >= m.count) current = m;
+      }
+      return current;
+    }
+
+    function handleKissClick(e) {
+      kissCount++;
+      localStorage.setItem('monthsary_kisses', kissCount);
+      document.getElementById('kiss-count-val').textContent = kissCount;
+
+      const ms = getMilestoneStatus(kissCount);
+      document.getElementById('ms-badge').textContent = ms.count > 0 ? `Milestone Reached: ${ms.count} Kisses` : 'Next Milestone: 1 Kiss';
+      document.getElementById('ms-text').textContent = ms.msg;
+
+      // Floating kiss pop
+      const pop = document.createElement('div');
+      pop.className = 'pop-heart';
+      pop.textContent = ['💋', '💖', '💕'][Math.floor(Math.random() * 3)];
+      pop.style.left = (e.clientX - 12) + 'px';
+      pop.style.top = (e.clientY - 12) + 'px';
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 950);
+    }
+
+    // MODAL CONTENT TEMPLATES
+    const modals = {
+      everleigh: {
+        title: "For Our Baby Dinoleigh",
+        html: `
+          <p>Hi little Everleigh,</p>
+          <p>You're only almost 3 months along, and your mommy and daddy already love you more than words can ever hold. We haven't even held you in our arms yet, and you've already made our world so much brighter.</p>
+          <p>Your mama is the strongest, sweetest woman in the world—and I promise to take care of both of you every single day of my life. We can't wait to meet you, Dinoleighh. 💕</p>
+        `
+      },
+      letter: {
+        title: "The Wax-Sealed Letter",
+        html: `
+          <div class="envelope-wrap" id="seal-wrap">
+            <p style="font-weight:700;color:var(--ink-soft);">Tap the wax seal below to open your letter:</p>
+            <button class="wax-seal-btn" onclick="openWaxLetter()">♥</button>
+          </div>
+          <div class="letter-paper" id="letter-paper">
+            <p>My dearest fiancée,</p>
+            <p>Happy 9th monthsary, love. Nine months with you has honestly been the best chapter of my life. From our laughs, to the quiet moments, to saying <em>yes</em> on December 12th, to getting ready to welcome our daughter Everlily—every single day with you feels like a gift.</p>
+            <p>Thank you for loving me, for being so strong while carrying our little girl, and for choosing to build a forever with me. I love you more than I could ever fit on a webpage.</p>
+            <p style="margin-top:16px;"><strong>Forever yours,<br>Your Future Husband 💕</strong></p>
+          </div>
+        `
+      },
+      album: {
+        title: "Recent Photo Album",
+        html: `
+          <div class="album-grid">
+            <!-- 👇 PUT YOUR ALBUM PHOTOS HERE (replace photo1.jpg - photo4.jpg) -->
+            <div class="photo-slot">
+              <div class="photo-placeholder">
+                <img src="photo (1).png" alt="Our Pre-CCS Nights Pic">
+              </div>
+              <small><strong>Our Pre-CCS Nights Pic</strong></small>
+            </div>
+            <div class="photo-slot">
+              <div class="photo-placeholder">
+                <img src="photo (3).png" alt="My favorite smile of yours">
+              </div>
+              <small><strong>My favorite smile of yours</strong></small>
+            </div>
+            <div class="photo-slot">
+              <div class="photo-placeholder">
+                <img src="photo (4).png" alt="December 12th memories">
+              </div>
+              <small><strong>December 12th memories</strong></small>
+            </div>
+            <div class="photo-slot">
+              <div class="photo-placeholder">
+                <img src="photo (5).png" alt="Us + Baby Everleigh">
+              </div>
+              <small><strong>Us + Baby Everleigh</strong></small>
+            </div>
+          </div>
+        `
+      },
+      proposal: {
+        title: "December 12th",
+        html: `
+          <div style="text-align:center;background:var(--pink-50);border:2px solid var(--pink-300);border-radius:16px;padding:18px;margin-bottom:14px;">
+            <div style="font-size:2.4rem;">💍</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--pink-600);">The Day I Asked Forever</div>
+          </div>
+          <p>Proposing to you on <strong>December 12th</strong> is easily one of the proudest moments of my entire life. Calling you my fiancée still makes my heart race.</p>
+          <p>I am so proud to stand beside you, to love you out loud, and to build a home with you and Everleigh. Thank you for saying yes to forever with me.</p>
+        `
+      },
+      reasons: {
+        title: "9 Little Things I Love",
+        html: `
+          <ul class="reasons-list">
+            <li><span>1.</span> The way you're so ticklish</li>
+            <li><span>2.</span> How caring and gentle you already are as Everleigh's mama.</li>
+            <li><span>3.</span> The sound of your voicee.</li>
+            <li><span>4.</span> How you make even ordinary days feel specialll.</li>
+            <li><span>5.</span> Your warmth and the comfort I feel whenever I hold youuu.</li>
+            <li><span>6.</span> The way you never fail to make me proud to be yours.</li>
+            <li><span>7.</span> All the cute little habits only I get to noticee.</li>
+            <li><span>8.</span> Your strength through everything we go through together.</li>
+            <li><span>9.</span> Simply because you are <em>you</em>—my fiancée and my home.</li>
+          </ul>
+        `
+      },
+      quiz: {
+        title: "A Mini \"Us\" Quiz",
+        html: `
+          <div class="quiz-q" data-q="0">
+            <p>1. What date did I propose to you?</p>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">November 12th</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">December 12th 💍</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">December 25th</button>
+          </div>
+          <div class="quiz-q" data-q="1">
+            <p>2. Which monthsary are we celebrating today?</p>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">7th Monthsary</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">9th Monthsary 💕</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">10th Monthsary</button>
+          </div>
+          <div class="quiz-q" data-q="2">
+            <p>3. What is the name of our precious upcoming baby girl?</p>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">Everleigh 🌸</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">Evelyn</button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">Elise</button>
+          </div>
+          <div class="quiz-result" id="quiz-result"></div>
+        `
+      },
+      kiss: {
+        title: "The Kiss Button",
+        html: `
+          <div class="kiss-stage">
+            <div class="kiss-count-display" id="kiss-count-val">${kissCount}</div>
+            <div class="kiss-sub">kisses I owe you when we meet</div>
+            <button class="kiss-btn" onclick="handleKissClick(event)">💋</button>
+            <div class="milestone-box">
+              <div class="milestone-badge" id="ms-badge">Next Milestone: 1 Kiss</div>
+              <div class="milestone-text" id="ms-text">Tap the kiss button to start stacking kisses!</div>
+            </div>
+          </div>
+        `
+      },
+      soundtrack: {
+        title: "Our Soundtrack",
+        html: `
+          <p style="text-align:center;color:var(--ink-soft);margin-bottom:14px;">Two songs that always remind me of you:</p>
+          <div class="song-card">
+            <div>
+              <div class="song-title">"You"</div>
+              <div class="song-artist">Chase Atlantic</div>
+            </div>
+            <a class="btn-pink" style="text-decoration:none;" href="https://open.spotify.com/search/You%20Chase%20Atlantic" target="_blank" rel="noopener">Play on Spotify</a>
+          </div>
+          <div class="song-card">
+            <div>
+              <div class="song-title">"Lover"</div>
+              <div class="song-artist">Taylor Swift</div>
+            </div>
+            <a class="btn-pink" style="text-decoration:none;" href="https://open.spotify.com/search/Lover%20Taylor%20Swift" target="_blank" rel="noopener">Play on Spotify</a>
+          </div>
+        `
+      },
+      polaroids: {
+        title: "Core Memory Polaroids",
+        html: `
+          <div class="album-grid">
+            <div class="polaroid">
+              <div class="photo-placeholder">
+                <img src="Plaza Meeting.png" alt="The start of us">
+              </div>
+              <div class="polaroid-caption">The start of us ♡</div>
+            </div>
+            <div class="polaroid">
+              <div class="photo-placeholder">
+                <img src="photo (4).png" alt="She said yes! Dec 12">
+              </div>
+              <div class="polaroid-caption">She said yes! Dec 12</div>
+            </div>
+            <div class="polaroid">
+              <div class="photo-placeholder">
+                <img src="funny pic.png" alt="Our favorite laugh">
+              </div>
+              <div class="polaroid-caption">Our favorite laugh</div>
+            </div>
+            <div class="polaroid">
+              <div class="photo-placeholder">
+                <img src="MeandHer.png" alt="Baby Everleigh's parents">
+              </div>
+              <div class="polaroid-caption">Baby Everleigh's parents</div>
+            </div>
+          </div>
+        `
+      },
+      bucket: {
+        title: "Can't Wait to Do With You",
+        html: `
+          <ul class="bucket-list">
+            <li>💍 Marry you and finally call you my wife.</li>
+            <li>🌸 Hold our daughter Everleigh together for the very first timeee.</li>
+            <li>✈️ Go on a dream family trip when we're readyy.</li>
+            <li>🍽️ Have late-night craving runs whenever you wantt.</li>
+            <li>🏡 Build our own cozy home filled with laughterrrr.</li>
+            <li>📸 Take a million photos of our little family growing uppp.</li>
+          </ul>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const m = modals[key];
+      if (!m) return;
+      document.getElementById('modal-title').textContent = m.title;
+      document.getElementById('modal-body').innerHTML = m.html;
+      document.getElementById('modal-overlay').classList.add('active');
+
+      if (key === 'kiss') {
+        const ms = getMilestoneStatus(kissCount);
+        document.getElementById('ms-badge').textContent = ms.count > 0 ? `Milestone Reached: ${ms.count} Kisses` : 'Next Milestone: 1 Kiss';
+        document.getElementById('ms-text').textContent = ms.msg;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('active');
+    }
+
+    function openWaxLetter() {
+      document.getElementById('seal-wrap').style.display = 'none';
+      document.getElementById('letter-paper').style.display = 'block';
+    }
+
+    function answerQuiz(btn, isCorrect) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.quiz-opt').forEach(b => {
+        b.disabled = true;
+        b.classList.remove('correct', 'wrong');
+      });
+      if (isCorrect) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+      }
+      const correctCount = document.querySelectorAll('.quiz-opt.correct').length;
+      const answeredCount = document.querySelectorAll('.quiz-opt:disabled').length / 3;
+      if (answeredCount >= 3) {
+        document.getElementById('quiz-result').textContent =
+          `You got ${correctCount}/3 right! No matter the score, I love you forever! 💕`;
+      }
+    }
+  </script>
+</body>
+</html>
